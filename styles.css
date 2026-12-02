@@ -2811,3 +2811,25 @@ body:has(#au-detalle:not([hidden])) .topbar p{font-size:12.5px;margin-top:2px}
 .px-seguimiento{font-size:12.5px;color:var(--muted);white-space:nowrap}
 .px-seguimiento.vencido{color:#b42318;font-weight:700}
 .px-seguimiento.por-vencer{color:#a85d13;font-weight:700}
+
+/* V249: columna "Recurso" y filtro de Recurso en PMA y Cartillas */
+@media(min-width:1321px){
+  .pma-toolbar{grid-template-columns:minmax(220px,1.2fr) minmax(130px,.6fr) minmax(130px,.6fr) minmax(130px,.6fr) minmax(130px,.55fr) minmax(140px,.6fr) minmax(130px,.5fr)}
+  .cartillas-toolbar{grid-template-columns:minmax(200px,1.1fr) minmax(125px,.55fr) minmax(125px,.55fr) minmax(115px,.5fr) minmax(125px,.55fr) minmax(130px,.55fr) minmax(140px,.6fr) minmax(130px,.5fr)}
+}
+.pma-table th:nth-child(1),.cartillas-table th:nth-child(1){width:6%}
+.pma-table th:nth-child(2),.cartillas-table th:nth-child(2){width:17%}
+.pma-table th:nth-child(3),.cartillas-table th:nth-child(3){width:6%}
+.pma-table th:nth-child(4),.cartillas-table th:nth-child(4){width:7%}
+.pma-table th:nth-child(5),.cartillas-table th:nth-child(5){width:7%}
+.pma-table th:nth-child(6),.cartillas-table th:nth-child(6){width:7%}
+.pma-table th:nth-child(7),.cartillas-table th:nth-child(7){width:5%}
+.pma-table th:nth-child(8),.cartillas-table th:nth-child(8){width:5%}
+.pma-table th:nth-child(9),.cartillas-table th:nth-child(9){width:6%}
+.pma-table th:nth-child(10),.cartillas-table th:nth-child(10){width:10%}
+.pma-table th:nth-child(11),.cartillas-table th:nth-child(11){width:12%}
+.pma-table th:nth-child(12),.cartillas-table th:nth-child(12){width:12%}
+.pma-table th:nth-child(7),.pma-table th:nth-child(8),.pma-table th:nth-child(9),
+.cartillas-table th:nth-child(7),.cartillas-table th:nth-child(8),.cartillas-table th:nth-child(9){text-align:center}
+.pma-table td:nth-child(9),.cartillas-table td:nth-child(9){overflow-wrap:normal;word-break:normal}
+.pma-table td:nth-child(11),.pma-table td:nth-child(12),.cartillas-table td:nth-child(11),.cartillas-table td:nth-child(12){overflow-wrap:anywhere;word-break:break-word}

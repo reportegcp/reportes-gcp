@@ -6576,6 +6576,8 @@ function obtenerPmaFiltradas() {
       return est.estado === notifFiltro;
     });
   }
+  const recursoFiltro = document.getElementById("pma-recurso-filter")?.value || "TODOS";
+  if (recursoFiltro !== "TODOS") base = base.filter(r => cumpleFiltroRecurso(r, recursoFiltro));
   return base;
 }
 function cumplimientoPmaRegistro(row) {
@@ -6612,7 +6614,7 @@ function renderPma() {
   const head = document.getElementById("pma-table-head");
   const rows = ordenarPresentacionesPorCampo(obtenerPmaFiltradas(), pmaSortField, pmaSortDirection);
   if (head) {
-    head.innerHTML = `<th><button class="sort-button" id="pma-sort-rnas" type="button" title="Ordenar por RNAS">RNAS <span aria-hidden="true">${iconoOrdenTabla(pmaSortField, "rnas", pmaSortDirection)}</span></button></th><th>Denominación</th><th><button class="sort-button" id="pma-sort-ejercicio" type="button" title="Ordenar por ejercicio">Ejercicio <span aria-hidden="true">${iconoOrdenTabla(pmaSortField, "ejercicio", pmaSortDirection)}</span></button></th><th>Período</th><th><button class="sort-button" id="pma-sort-ingreso" type="button" title="Ordenar por fecha de ingreso">Ingreso <span aria-hidden="true">${iconoOrdenTabla(pmaSortField, "ingreso", pmaSortDirection)}</span></button></th><th><button class="sort-button" id="pma-sort-fecha-limite" type="button" title="Ordenar por fecha límite">Fecha límite <span aria-hidden="true">${iconoOrdenTabla(pmaSortField, "fecha_limite", pmaSortDirection)}</span></button></th><th>Plazo</th><th>Notif.</th><th>Condición</th><th>Nº EE</th><th>Nº DISPO</th>`;
+    head.innerHTML = `<th><button class="sort-button" id="pma-sort-rnas" type="button" title="Ordenar por RNAS">RNAS <span aria-hidden="true">${iconoOrdenTabla(pmaSortField, "rnas", pmaSortDirection)}</span></button></th><th>Denominación</th><th><button class="sort-button" id="pma-sort-ejercicio" type="button" title="Ordenar por ejercicio">Ejercicio <span aria-hidden="true">${iconoOrdenTabla(pmaSortField, "ejercicio", pmaSortDirection)}</span></button></th><th>Período</th><th><button class="sort-button" id="pma-sort-ingreso" type="button" title="Ordenar por fecha de ingreso">Ingreso <span aria-hidden="true">${iconoOrdenTabla(pmaSortField, "ingreso", pmaSortDirection)}</span></button></th><th><button class="sort-button" id="pma-sort-fecha-limite" type="button" title="Ordenar por fecha límite">Fecha límite <span aria-hidden="true">${iconoOrdenTabla(pmaSortField, "fecha_limite", pmaSortDirection)}</span></button></th><th>Plazo</th><th>Notif.</th><th title="Recurso de Alzada desde la notificación de la Disposición">Recurso</th><th>Condición</th><th>Nº EE</th><th>Nº DISPO</th>`;
     head.querySelector("#pma-sort-rnas")?.addEventListener("click", () => cambiarOrdenPresentaciones("pma", "rnas"));
     head.querySelector("#pma-sort-ejercicio")?.addEventListener("click", () => cambiarOrdenPresentaciones("pma", "ejercicio"));
     head.querySelector("#pma-sort-ingreso")?.addEventListener("click", () => cambiarOrdenPresentaciones("pma", "ingreso"));
@@ -6636,6 +6638,7 @@ function renderPma() {
       <td class="date-cell">${formatFechaPantalla(plazo.fechaLimite)}</td>
       <td class="deadline-cell"><span class="deadline-icon ${clase}" title="${titulo}" aria-label="${titulo}">${simbolo}</span></td>
       <td class="deadline-cell">${notifCelda}</td>
+      <td class="deadline-cell">${renderIconoRecurso(r)}</td>
       <td><strong style="color:${colorCondicion(r.condicion)}">${escaparHtml(r.condicion||"—")}</strong>${badgeAlzada(r)}</td>
       <td>${escaparHtml(r.numero_ee||"—")}</td>
       <td>${escaparHtml(r.numero_disposicion||"—")}</td>
@@ -6786,6 +6789,8 @@ function filtrarCartillas() {
       return est.estado === notifFiltro;
     });
   }
+  const recursoFiltro = document.getElementById("cartilla-recurso-filter")?.value || "TODOS";
+  if (recursoFiltro !== "TODOS") base = base.filter(c => cumpleFiltroRecurso(c, recursoFiltro));
   return base;
 }
 
@@ -6796,7 +6801,7 @@ function renderCartillas() {
   const head = document.getElementById("cartilla-table-head");
   const filtradas = ordenarPresentacionesPorCampo(filtrarCartillas(), cartillaSortField, cartillaSortDirection);
   if (head) {
-    head.innerHTML = `<th><button class="sort-button" id="cartilla-sort-rnas" type="button" title="Ordenar por RNAS">RNAS <span aria-hidden="true">${iconoOrdenTabla(cartillaSortField, "rnas", cartillaSortDirection)}</span></button></th><th>Denominación</th><th><button class="sort-button" id="cartilla-sort-ejercicio" type="button" title="Ordenar por ejercicio">Ejercicio <span aria-hidden="true">${iconoOrdenTabla(cartillaSortField, "ejercicio", cartillaSortDirection)}</span></button></th><th>Período</th><th><button class="sort-button" id="cartilla-sort-ingreso" type="button" title="Ordenar por fecha de ingreso">Ingreso <span aria-hidden="true">${iconoOrdenTabla(cartillaSortField, "ingreso", cartillaSortDirection)}</span></button></th><th><button class="sort-button" id="cartilla-sort-fecha-limite" type="button" title="Ordenar por fecha límite">Fecha límite <span aria-hidden="true">${iconoOrdenTabla(cartillaSortField, "fecha_limite", cartillaSortDirection)}</span></button></th><th>Plazo</th><th>Notif.</th><th>Condición</th><th>Nº EE</th><th>Nº DISPO</th>`;
+    head.innerHTML = `<th><button class="sort-button" id="cartilla-sort-rnas" type="button" title="Ordenar por RNAS">RNAS <span aria-hidden="true">${iconoOrdenTabla(cartillaSortField, "rnas", cartillaSortDirection)}</span></button></th><th>Denominación</th><th><button class="sort-button" id="cartilla-sort-ejercicio" type="button" title="Ordenar por ejercicio">Ejercicio <span aria-hidden="true">${iconoOrdenTabla(cartillaSortField, "ejercicio", cartillaSortDirection)}</span></button></th><th>Período</th><th><button class="sort-button" id="cartilla-sort-ingreso" type="button" title="Ordenar por fecha de ingreso">Ingreso <span aria-hidden="true">${iconoOrdenTabla(cartillaSortField, "ingreso", cartillaSortDirection)}</span></button></th><th><button class="sort-button" id="cartilla-sort-fecha-limite" type="button" title="Ordenar por fecha límite">Fecha límite <span aria-hidden="true">${iconoOrdenTabla(cartillaSortField, "fecha_limite", cartillaSortDirection)}</span></button></th><th>Plazo</th><th>Notif.</th><th title="Recurso de Alzada desde la notificación de la Disposición">Recurso</th><th>Condición</th><th>Nº EE</th><th>Nº DISPO</th>`;
     head.querySelector("#cartilla-sort-rnas")?.addEventListener("click", () => cambiarOrdenPresentaciones("cartilla", "rnas"));
     head.querySelector("#cartilla-sort-ejercicio")?.addEventListener("click", () => cambiarOrdenPresentaciones("cartilla", "ejercicio"));
     head.querySelector("#cartilla-sort-ingreso")?.addEventListener("click", () => cambiarOrdenPresentaciones("cartilla", "ingreso"));
@@ -6821,6 +6826,7 @@ function renderCartillas() {
       <td class="date-cell">${formatFechaPantalla(plazo.fechaLimite)}</td>
       <td class="deadline-cell"><span class="deadline-icon ${clase}" title="${titulo}" aria-label="${titulo}">${simbolo}</span></td>
       <td class="deadline-cell">${notifCelda}</td>
+      <td class="deadline-cell">${renderIconoRecurso(c)}</td>
       <td><strong style="color:${colorCondicion(c.condicion)}">${escaparHtml(c.condicion || "—")}</strong>${badgeAlzada(c)}</td>
       <td>${escaparHtml(c.numero_ee || "—")}</td>
       <td>${escaparHtml(c.numero_disposicion || "—")}</td>
@@ -8116,6 +8122,45 @@ function badgeAlzada(registro) {
   return `<span class="alzada-badge" title="${escaparHtml(textoEstadoAlzada(est, registro.fecha_recurso_alzada))}">${icono}</span>`;
 }
 
+// La fecha de notificación de la Disposición se empezó a cargar el 01/11/2026: las disposiciones
+// anteriores no se controlan (ni en el aviso ni en la columna Recurso), para no generar confusión.
+const INICIO_CONTROL_NOTIF_DISPO = "2026-11-01";
+
+// Semáforo de la columna "Recurso" (PMA y Cartillas):
+//  NO_APLICA  → sin disposición, o disposición anterior al 01/11/2026 sin notificación cargada.
+//  FALTA      → disposición desde el 01/11/2026 sin fecha de notificación (gris).
+//  EN_PLAZO   → notificada, faltan más de 5 días hábiles para el Recurso de Alzada (verde).
+//  POR_VENCER → notificada, vence en 5 días hábiles o menos (amarillo).
+//  VENCIDO    → llegó la fecha del Recurso de Alzada (rojo).
+function estadoRecurso(registro, hoyISO = hoyLocalISO()) {
+  if (!registro?.fecha_notificacion_dispo) {
+    if (registro?.fecha_disposicion && registro.fecha_disposicion >= INICIO_CONTROL_NOTIF_DISPO) return { estado: "FALTA" };
+    return { estado: "NO_APLICA" };
+  }
+  const alzada = registro.fecha_recurso_alzada || calcularPlazosDispo(registro.fecha_notificacion_dispo).alzada;
+  if (!alzada) return { estado: "NO_APLICA" };
+  if (alzada <= hoyISO) return { estado: "VENCIDO", alzada };
+  const dias = diasHabilesTranscurridos(hoyISO, alzada);
+  return { estado: dias <= AVISO_ALZADA_DIAS_HABILES ? "POR_VENCER" : "EN_PLAZO", alzada, dias };
+}
+
+function renderIconoRecurso(registro) {
+  const r = estadoRecurso(registro);
+  const notif = registro?.fecha_notificacion_dispo ? `Notificada el ${formatFechaPantalla(registro.fecha_notificacion_dispo)}` : "";
+  if (r.estado === "NO_APLICA") return "";
+  if (r.estado === "FALTA") return `<span class="notificacion-dot gris" title="Falta cargar la fecha de notificación de la Disposición"></span>`;
+  if (r.estado === "VENCIDO") return `<span class="notificacion-dot rojo" title="${notif} · Recurso de Alzada vencido el ${formatFechaPantalla(r.alzada)}"></span>`;
+  if (r.estado === "POR_VENCER") return `<span class="notificacion-dot amarillo" title="${notif} · El Recurso de Alzada vence el ${formatFechaPantalla(r.alzada)} (${r.dias === 0 ? "hoy" : `${r.dias} ${r.dias === 1 ? "día hábil" : "días hábiles"}`})"></span>`;
+  return `<span class="notificacion-dot verde" title="${notif} · Recurso de Alzada: vence el ${formatFechaPantalla(r.alzada)} (faltan ${r.dias} días hábiles)"></span>`;
+}
+
+function cumpleFiltroRecurso(registro, filtro) {
+  if (!filtro || filtro === "TODOS") return true;
+  const est = estadoRecurso(registro).estado;
+  if (filtro === "NOTIFICADAS") return ["EN_PLAZO", "POR_VENCER", "VENCIDO"].includes(est);
+  return est === filtro;
+}
+
 // Fecha de hace 12 meses (corrida, desde hoy) en horario local, para el aviso de disposiciones sin notificar.
 function haceDoceMesesISO() {
   const d = new Date();
@@ -8154,7 +8199,7 @@ async function renderAlertaAlzada(tipo) {
   try {
     const [alzada, sinNotif] = await Promise.all([
       consultarAlertaPresentaciones(tipo, { fecha_recurso_alzada: `lte.${limite}` }, "fecha_recurso_alzada.asc"),
-      consultarAlertaPresentaciones(tipo, { fecha_disposicion: `gte.${haceDoceMesesISO()}`, fecha_notificacion_dispo: "is.null" }, "fecha_disposicion.asc")
+      consultarAlertaPresentaciones(tipo, { fecha_disposicion: `gte.${INICIO_CONTROL_NOTIF_DISPO}`, fecha_notificacion_dispo: "is.null" }, "fecha_disposicion.asc")
     ]);
     if (!alzada.length && !sinNotif.length) { cont.hidden = true; cont.innerHTML = ""; return; }
     const vencidos = alzada.filter(f => f.fecha_recurso_alzada < hoyISO).length;
@@ -8173,7 +8218,7 @@ async function renderAlertaAlzada(tipo) {
     }
     if (sinNotif.length) {
       html += `<details class="alerta-sin-notif"${alzada.length ? ' style="margin-top:8px"' : ""}>
-        <summary>📨 ${sinNotif.length} ${sinNotif.length === 1 ? "disposición" : "disposiciones"} de los últimos 12 meses sin fecha de notificación (no se puede controlar el Recurso de Alzada) <span class="alerta-ver-lista">· Ver lista</span></summary>
+        <summary>📨 ${sinNotif.length} ${sinNotif.length === 1 ? "disposición" : "disposiciones"} desde el 01/11/2026 sin fecha de notificación (no se puede controlar el Recurso de Alzada) <span class="alerta-ver-lista">· Ver lista</span></summary>
         <ul>${sinNotif.map(f => `<li><button type="button" class="link-button" data-alzada-abrir="${f.id}">${textoExpedienteAlerta(f)}</button> — Disposición del ${formatFechaPantalla(f.fecha_disposicion)}${f.numero_disposicion ? ` (Nº ${escaparHtml(f.numero_disposicion)})` : ""}</li>`).join("")}</ul>
       </details>`;
     }
@@ -15047,6 +15092,17 @@ async function initBrowser() {
     renderPma();
   });
   document.getElementById("pma-notificacion-add")?.addEventListener("click", agregarNotificacionPma);
+  // Filtro Recurso: las notificadas pueden ser de ejercicios anteriores, así que se trae el historial completo.
+  document.getElementById("pma-recurso-filter")?.addEventListener("change", async ev => {
+    if (ev.target.value !== "TODOS" && !pmaCompleta) await cargarHistoricoCompletoPma();
+    pmaPage = 1;
+    renderPma();
+  });
+  document.getElementById("cartilla-recurso-filter")?.addEventListener("change", async ev => {
+    if (ev.target.value !== "TODOS" && !cartillasCompleta) await cargarHistoricoCompletoCartillas();
+    cartillaPage = 1;
+    renderCartillas();
+  });
   document.getElementById("pma-fecha-notif-dispo")?.addEventListener("input", () => actualizarPlazosDispo("pma"));
   document.getElementById("cartilla-fecha-notif-dispo")?.addEventListener("input", () => actualizarPlazosDispo("cartilla"));
   document.getElementById("pma-condicion")?.addEventListener("change", () => actualizarPlazosDispo("pma"));

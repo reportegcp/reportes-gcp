@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-title" content="Reportes GCP">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <script>try{if(localStorage.getItem("gcp-tema")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=158">
+  <link rel="stylesheet" href="styles.css?v=159">
   <link rel="stylesheet" href="dark.css?v=23">
 </head>
 <body>
@@ -179,7 +179,7 @@
       </nav>
 
       <div class="sidebar-footer">
-        <span>Versión 248</span>
+        <span>Versión 249</span>
         <small>GCP · 2026</small>
       </div>
     </aside>
@@ -1039,6 +1039,14 @@
             <option value="RESPONDIO">Respondió</option>
             <option value="NO_RESPONDIO">No respondió (tildado)</option>
           </select>
+          <select id="pma-recurso-filter" aria-label="Filtrar por Recurso de Alzada">
+            <option value="TODOS">Recurso: Todos</option>
+            <option value="NOTIFICADAS">Disposición notificada</option>
+            <option value="EN_PLAZO">En plazo</option>
+            <option value="POR_VENCER">Vence en 5 días hábiles o menos</option>
+            <option value="VENCIDO">Recurso de Alzada vencido</option>
+            <option value="FALTA">Falta cargar la notificación</option>
+          </select>
           <div class="date-filter-inline">
             <span class="date-filter-label">Ingreso</span>
             <input id="pma-ingreso-search" type="date" autocomplete="off" aria-label="Filtrar por fecha de ingreso">
@@ -1132,6 +1140,14 @@
             <option value="VENCIDA">Vencida sin respuesta</option>
             <option value="RESPONDIO">Respondió</option>
             <option value="NO_RESPONDIO">No respondió (tildado)</option>
+          </select>
+          <select id="cartilla-recurso-filter" aria-label="Filtrar por Recurso de Alzada">
+            <option value="TODOS">Recurso: Todos</option>
+            <option value="NOTIFICADAS">Disposición notificada</option>
+            <option value="EN_PLAZO">En plazo</option>
+            <option value="POR_VENCER">Vence en 5 días hábiles o menos</option>
+            <option value="VENCIDO">Recurso de Alzada vencido</option>
+            <option value="FALTA">Falta cargar la notificación</option>
           </select>
           <div class="date-filter-inline">
             <span class="date-filter-label">Ingreso</span>
@@ -3293,7 +3309,7 @@
   <div class="toast" id="toast" hidden></div>
   <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js"></script>
-  <script src="app.js?v=137"></script>
+  <script src="app.js?v=138"></script>
   <script src="juridico.js?v=8"></script>
   <script src="auditorias.js?v=41"></script>
   <script src="usuarios.js?v=8"></script>
