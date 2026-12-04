@@ -1486,7 +1486,7 @@ async function auPlantillaEje(eje) {
     t("Planes superadores", "____"),
     t("Autorizaciones", "Las solicitudes de autorización de prácticas, estudios e internaciones pueden gestionarse mediante ____. Según lo informado por el Agente, ____, estimándose un tiempo aproximado de resolución de ____."),
     t("Canales de comunicación con el beneficiario", "El Agente informó los siguientes canales institucionales de contacto: ____."),
-    t("Coseguros", "Se verificó que el Agente del Seguro de Salud ____ el esquema de copagos aplicable a partir del ____. A continuación se detallan los importes consignados:")
+    t("Copagos", "Se verificó que el Agente del Seguro de Salud ____ el esquema de copagos aplicable a partir del ____. A continuación se detallan los importes consignados:")
   ].join("");
   if (eje === "B") return [
     t("Acepta", "____"),
@@ -2033,9 +2033,9 @@ const AU_OBS_TEMAS = [
   { re: /Planes Superadores/i, titulo: "Planes superadores", ej: "Planes superadores vigentes con sus coberturas; Cuadro de cuotas de los planes",
     no: "No se informaron las características de los planes superadores ofrecidos ni sus diferencias con el plan básico.",
     sug: "Documentar las características y diferencias de los planes superadores, asegurando que el plan básico garantice la cobertura del Programa Médico Obligatorio." },
-  { re: /coseguros/i, titulo: "Coseguros", ej: "Cuadro de coseguros vigente; Listado de prestaciones exentas de coseguro",
-    no: "No se aportó el listado de coseguros vigentes ni la forma en que se comunican a los beneficiarios.",
-    sug: "Mantener el esquema de coseguros conforme a la normativa vigente y garantizar su comunicación clara y oportuna a los beneficiarios." },
+  { re: /coseguros|copagos/i, titulo: "Copagos", ej: "Cuadro de copagos vigente; Listado de prestaciones exentas de copago",
+    no: "No se aportó el listado de copagos vigentes ni la forma en que se comunican a los beneficiarios.",
+    sug: "Mantener el esquema de copagos conforme a la normativa vigente y garantizar su comunicación clara y oportuna a los beneficiarios." },
   { re: /Ca de Mama, Ca de Cuello/i, titulo: "Programas preventivos de cáncer de mama, cuello uterino y salud sexual", ej: "Programa de prevención de cáncer de mama; Programa de cáncer de cuello uterino; Programa de salud sexual",
     obs: "Si bien el Agente de Salud cuenta con documentación relativa a los programas preventivos de cáncer de mama, cáncer de cuello uterino y salud sexual y reproductiva, no fue posible verificar su efectiva implementación ni identificar la población alcanzada por dichos programas.",
     no: "No se aportó información sobre los programas preventivos de cáncer de mama, cáncer de cuello uterino y salud sexual y reproductiva, por lo que no fue posible verificar su implementación.",
