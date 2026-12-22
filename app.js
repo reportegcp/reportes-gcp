@@ -48,7 +48,7 @@ const manualesSeccion = {
   "obras-sociales": `<strong>Qué hacer en Agentes de Seguro</strong><ul><li>Buscá por RNAS, denominación o sigla.</li><li>Usá los filtros de estado e Inicio ejercicio.</li><li>Hacé clic en una fila para consultar o modificar los datos del agente.</li><li>El Inicio ejercicio se utiliza para determinar los períodos de control de las presentaciones.</li></ul>`,
   "cartilla-hub": `<strong>Qué hacer en Presentar Cartilla</strong><ul><li>Elegí el período arriba (por defecto el vigente).</li><li>El listado muestra los 5 componentes de la Cartilla: Afiliados, Anexo I, Anexo II, Anexo III (Prestadores) y Anexo IV. "Completar" te lleva a cargar el que falte.</li><li>"Presentar Cartilla completa" se habilita recién cuando los 5 están listos, y los congela a todos juntos en un solo paso. Ya no hay un botón de Presentar separado en cada anexo.</li><li>Si por algún problema de conexión no se llegan a guardar los 5, volvé a tocar el botón: retoma solo lo que faltó, no duplica lo que ya se guardó.</li></ul>`,
   "cartilla-revision": `<strong>Qué hacer en Cartilla</strong><ul><li>Al entrar ves las presentaciones con expediente ingresado en Presentaciones → Cartillas, del período vigente (o del anterior).</li><li>Con "Falta cargar Excel" ves cuáles todavía no tienen la Cartilla cargada. "Cargar Excel" sube el archivo que envió la Obra Social a esa presentación; si el RNAS de la Carátula no coincide, no deja confirmar.</li><li>Tocando una fila ves los 5 componentes de esa presentación (Afiliados y Anexos I a IV). Para cambiar condición, EE, analista o disposición, usá Presentaciones → Cartillas.</li></ul>`,
-  pma: `<strong>Qué hacer en PMA</strong><ul><li>Usá el buscador o seleccioná uno o varios ejercicios.</li><li>Podés filtrar además por Condición, Fecha de ingreso y Fecha límite.</li><li>Hacé clic en una presentación para verla o editarla.</li><li>“Nueva presentación” registra un nuevo trámite. “Exportar Excel” descarga todos los campos de los registros filtrados.</li></ul>`,
+  pma: `<strong>Qué hacer en PMA</strong><ul><li>Usá el buscador o seleccioná uno o varios ejercicios.</li><li>Podés filtrar además por Condición, Fecha de ingreso y Fecha límite.</li><li>Hacé clic en una presentación para verla o editarla.</li><li>“Nueva presentación” registra un nuevo trámite. “Exportar Excel” descarga todos los campos de los registros filtrados.</li><li>Si un expediente quedó cargado dos veces, abrí la presentación que sobra y usá “Eliminar” (solo Administrador).</li></ul>`,
   "anexo-i": `<strong>Qué hacer en Anexo I</strong><ul><li>Elegí el período arriba (por defecto el vigente).</li><li>Completá los campos numéricos indicados en algunas secciones y, si querés, agregá una aclaración por sección.</li><li>Adjuntá una foto o captura del Anexo III (Prestadores) ya presentado para este período.</li><li>“Guardar borrador” conserva lo cargado sin presentarlo; podés volver a entrar y seguir editando.</li><li>“Presentar” envía la declaración jurada a la Superintendencia. Una vez presentada queda congelada y no se puede modificar.</li></ul>`,
   "anexo-i-admin": `<strong>Qué hacer en Anexo I · Edición</strong><ul><li>La columna izquierda muestra la versión vigente. Mientras ninguna Obra Social haya presentado todavía con ese texto, se puede editar directamente ahí (por ejemplo para corregir typos o formato). En cuanto la primera OS presente, esa versión queda protegida y pasa a ser de solo lectura.</li><li>Si todavía no existe una próxima versión, creála con el botón, elegí a partir de qué ejercicio entra en vigencia y se clona el contenido vigente para editarlo.</li><li>En la columna derecha corregí título y texto (usá negrita, itálica o viñetas con la barra de herramientas) de la próxima versión. Si corregís algo en la vigente que todavía es idéntico en la próxima versión, se actualiza en las dos a la vez.</li><li>”Guardar cambios” aplica todo lo editado. La próxima versión recién se muestra a las Obras Sociales cuando llega el ejercicio elegido; hasta entonces, sin cambios visibles.</li></ul>`,
   "anexo-ii": `<strong>Qué hacer en Anexo II</strong><ul><li>Elegí el período arriba (por defecto el vigente).</li><li>Redactá el texto con el editor (negrita, itálica, viñetas, numeración y tabulador).</li><li>"Guardar borrador" conserva lo escrito sin presentarlo; podés volver a entrar y seguir editando.</li><li>"Presentar" envía el texto a la Superintendencia. Una vez presentado queda congelado y no se puede modificar.</li></ul>`,
@@ -57,7 +57,7 @@ const manualesSeccion = {
   "anexo-iv-admin": `<strong>Qué hacer en Anexo IV</strong><ul><li>Buscá la Obra Social arriba.</li><li>Si ya cargó uno o más períodos, elegilos en el desplegable para ver la guía y la red de prestadores que presentó, sea borrador o ya presentado.</li><li>Es de solo lectura: la edición es exclusiva de la Obra Social.</li></ul>`,
   "anexo-iv-config": `<strong>Qué hacer en Anexo IV · Configuración</strong><ul><li>Acá se administra el nomenclador de referencia (hoy basado en la Resolución 428/99) que se sugiere a la Obra Social al cargar un prestador en el Anexo IV.</li><li>Agregá un valor nuevo con el campo correspondiente si cambia o se amplía la Resolución 428.</li><li>Quitá un valor si ya no corresponde sugerirlo. Esto no afecta a los prestadores que ya lo tengan cargado: solo deja de aparecer como sugerencia para las próximas cargas.</li></ul>`,
   "cobertura-config": `<strong>Qué hacer en Cobertura básica · Configuración</strong><ul><li>Tildá las especialidades que toda Obra Social debería garantizar cerca de cualquier localidad con afiliados.</li><li>Son las que se evalúan en el reporte de Cobertura (menú Análisis de Cartilla).</li></ul>`,
-  cartillas: `<strong>Qué hacer en Cartillas</strong><ul><li>Usá el buscador o seleccioná uno o varios ejercicios.</li><li>El filtro Plazo permite ver presentaciones en término o fuera de término y también podés buscar por Fecha de ingreso y Fecha límite.</li><li>El plazo se calcula tomando como límite 90 días antes del Inicio ejercicio.</li><li>Hacé clic en una presentación para verla o editarla. El Excel incluye todos los campos.</li></ul>`,
+  cartillas: `<strong>Qué hacer en Cartillas</strong><ul><li>Usá el buscador o seleccioná uno o varios ejercicios.</li><li>El filtro Plazo permite ver presentaciones en término o fuera de término y también podés buscar por Fecha de ingreso y Fecha límite.</li><li>El plazo se calcula tomando como límite 90 días antes del Inicio ejercicio.</li><li>Hacé clic en una presentación para verla o editarla. El Excel incluye todos los campos.</li><li>Si un expediente quedó cargado dos veces, abrí la presentación que sobra y usá “Eliminar” (solo Administrador).</li></ul>`,
   reportes: `<strong>Qué hacer en Reportes</strong><ul><li>Elegí el reporte de Cartillas o PMA. También podés identificar los Agentes que nunca presentaron.</li><li>Seleccioná uno o varios ejercicios, por ejemplo 2026 y 2025/26.</li><li>✓ indica que presentó y ✕ que no presentó en ese ejercicio.</li><li>Hacé clic sobre un Agente de Seguro para abrir su historial completo en los reportes de Presentaciones. En “Nunca presentaron” no hay historial porque no existen presentaciones cargadas. Podés ordenar por RNAS y exportar a Excel.</li></ul>`,
   "up-patologias": `<strong>Qué hacer en Patologías</strong><ul><li>Buscá por nombre.</li><li>Hacé clic en una fila para editarla o eliminarla.</li></ul>`,
   "up-drogas": `<strong>Qué hacer en Catálogo de drogas</strong><ul><li>Cada droga puede tener varias marcas comerciales y, si no es de soporte, una fundamentación distinta por cada patología a la que se asocia.</li><li>Las drogas de soporte (por ejemplo antieméticos) usan una única fundamentación general, sin asociar a patologías puntuales.</li><li>Hacé clic en una fila para editarla o eliminarla.</li></ul>`,
@@ -7706,6 +7706,7 @@ function abrirModalPmaNueva() {
   document.getElementById("pma-modal-title").textContent="Nueva presentación de PMA";
   cargarYRenderizarNotificacionesModalPma(null);
   aplicarModoSoloLecturaPma(false);
+  mostrarBotonEliminarPresentacion("pma", null);
   abrirModal("pma-modal");document.getElementById("pma-os-search")?.focus();
 }
 function abrirModalPmaEdicion(id) {
@@ -7732,6 +7733,7 @@ function abrirModalPmaEdicion(id) {
   cargarPlazosDispoEnFicha("pma", r);
   cargarYRenderizarNotificacionesModalPma(r.id);
   aplicarModoSoloLecturaPma(r.condicion === "ARCHIVO");
+  mostrarBotonEliminarPresentacion("pma", r.id);
   abrirModal("pma-modal");
 }
 
@@ -8568,6 +8570,7 @@ function abrirModalCartillaNueva() {
   document.getElementById("cartilla-modal-title").textContent = "Nueva presentación de Cartilla";
   cargarYRenderizarNotificacionesModal(null);
   aplicarModoSoloLecturaCartilla(false);
+  mostrarBotonEliminarPresentacion("cartilla", null);
   abrirModal("cartilla-modal");
   document.getElementById("cartilla-os-search")?.focus();
 }
@@ -8601,6 +8604,7 @@ function abrirModalCartillaEdicion(id) {
   cargarPlazosDispoEnFicha("cartilla", c);
   cargarYRenderizarNotificacionesModal(c.id);
   aplicarModoSoloLecturaCartilla(c.condicion === "ARCHIVO");
+  mostrarBotonEliminarPresentacion("cartilla", c.id);
   abrirModal("cartilla-modal");
 }
 
@@ -8668,6 +8672,86 @@ async function handleCartillaSubmit(event) {
     setFormMessage("cartilla-form-message", mensaje);
   } finally {
     if (save) save.disabled = false;
+  }
+}
+
+// ---------- Eliminar una presentación (PMA o Cartilla) ----------
+// Solo Administrador, igual que Oficios y Reclamos. La base lo exige también (política de borrado).
+
+function puedeEliminarPresentaciones() {
+  return ["administrador", "admin"].includes(normalizarPerfilAcceso(perfilSesionActual()));
+}
+
+function mostrarBotonEliminarPresentacion(tipo, id) {
+  const boton = document.getElementById(`${tipo}-eliminar`);
+  if (boton) boton.hidden = !(id && puedeEliminarPresentaciones());
+}
+
+function mensajeEliminarPresentacion(tipo, r, lista) {
+  const normalizarEe = v => String(v || "").replace(/\s/g, "").toUpperCase();
+  const ee = normalizarEe(r.numero_ee);
+  const otras = ee ? lista.filter(x => Number(x.id) !== Number(r.id) && normalizarEe(x.numero_ee) === ee).length : 0;
+  const notifs = ((tipo === "pma" ? pmaNotificacionesActuales : cartillaNotificacionesActuales) || []).length;
+  return [
+    getObraSocialDisplay(r.obras_sociales || {}),
+    `Ejercicio: ${r.ejercicio || "—"}`,
+    `Nº EE: ${r.numero_ee || "—"}`,
+    `Condición: ${r.condicion || "—"}`,
+    `Notificaciones cargadas: ${notifs}`,
+    "",
+    otras
+      ? `Está duplicado: ${otras === 1 ? "queda otra presentación" : `quedan otras ${otras} presentaciones`} con el mismo Nº EE.`
+      : "Atención: es la única presentación con este Nº EE.",
+    "",
+    tipo === "pma"
+      ? "Se borran también sus notificaciones. No se puede deshacer."
+      : "Se borran también sus notificaciones y los Excel y PDF analizados de esta Cartilla. No se puede deshacer."
+  ].join("\n");
+}
+
+async function eliminarPresentacion(tipo) {
+  const esPma = tipo === "pma";
+  const id = Number(document.getElementById(`${tipo}-id`)?.value || 0);
+  const lista = esPma ? pma : cartillas;
+  const registro = lista.find(x => Number(x.id) === id);
+  if (!registro || !puedeEliminarPresentaciones()) return;
+  const nombre = esPma ? "PMA" : "Cartilla";
+  if (!(await mostrarConfirmacion(mensajeEliminarPresentacion(tipo, registro, lista), { titulo: `Eliminar presentación de ${nombre}`, textoAceptar: "Eliminar" }))) return;
+
+  const boton = document.getElementById(`${tipo}-eliminar`);
+  if (boton) boton.disabled = true;
+  setFormMessage(`${tipo}-form-message`, "");
+  try {
+    const session = await asegurarSesionVigente();
+    // Los PDF se guardan aparte de la base: hay que anotar cuáles son antes de borrar.
+    const pdfs = esPma ? [] : (await Promise.all([cargarAnexoIPdf(id), cargarAnexoIIPdf(id)].map(p => p.catch(() => null))))
+      .map(a => a?.archivo_url?.split("/storage/v1/object/public/adjuntos/")[1]).filter(Boolean);
+    const response = await fetchConTimeout(buildTableUrl(esPma ? "pma" : "cartillas", { id: `eq.${id}` }), {
+      method: "DELETE", headers: { ...authHeaders(session.access_token), Prefer: "return=representation" }
+    }, 15000);
+    if (!response.ok) {
+      const detalle = await leerErrorApi(response);
+      throw new Error(/foreign key|23503/i.test(detalle || "")
+        ? "No se puede eliminar: la Obra Social presentó anexos desde el sistema que dependen de esta presentación."
+        : detalle || `Supabase respondió ${response.status}.`);
+    }
+    const borradas = await response.json();
+    if (!borradas.length) throw new Error("No se eliminó: ya no existe o tu usuario no tiene permiso. Actualizá la página.");
+    for (const path of pdfs) {
+      fetch(`${SUPABASE_URL}/storage/v1/object/adjuntos/${path}`, { method: "DELETE", headers: authHeaders(session.access_token) }).catch(() => {});
+    }
+
+    const sinEsta = filas => filas.filter(x => Number(x.id) !== id);
+    if (tresNotifCompletas[tipo]) tresNotifCompletas[tipo] = sinEsta(tresNotifCompletas[tipo]);
+    if (esPma) { pma = sinEsta(pma); reportePmaCargado = false; }
+    else { cartillas = sinEsta(cartillas); reporteCartillasCargado = false; }
+    cerrarModal(`${tipo}-modal`);
+    mostrarToast(`Presentación de ${nombre} eliminada.`);
+    if (esPma) { llenarFiltrosPma(); renderPma(); } else { llenarFiltroEjercicios(); renderCartillas(); }
+  } catch (error) {
+    setFormMessage(`${tipo}-form-message`, error.message || "No se pudo eliminar la presentación.");
+  } finally {
+    if (boton) boton.disabled = false;
   }
 }
 
@@ -15063,6 +15147,8 @@ async function initBrowser() {
 
   document.getElementById("btn-nueva-pma")?.addEventListener("click", () => requiereAutenticacion(abrirModalPmaNueva));
   document.getElementById("pma-form")?.addEventListener("submit", handlePmaSubmit);
+  document.getElementById("pma-eliminar")?.addEventListener("click", () => eliminarPresentacion("pma"));
+  document.getElementById("cartilla-eliminar")?.addEventListener("click", () => eliminarPresentacion("cartilla"));
   document.getElementById("pma-search")?.addEventListener("input", (ev) => { pmaPage = 1; renderPma(); actualizarAvisoHistoricoPma(); if (ev.target.value.trim() && !pmaCompleta) cargarHistoricoCompletoPma(); });
   document.getElementById("pma-ingreso-search")?.addEventListener("input", () => { pmaPage = 1; renderPma(); });
   document.getElementById("pma-analista-filter")?.addEventListener("change", renderPma);
