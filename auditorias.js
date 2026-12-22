@@ -639,6 +639,12 @@ function auTieneTexto(html) {
   return !!auTextoPlano(html) || /<img/i.test(html || "");
 }
 
+// Ejes que van en el informe: los que tienen puntos del requerimiento o texto propio guardado.
+// Un eje sin puntos ni texto (por ejemplo, Cumplimiento normativo cuando no se pidió nada de ese tema) no se muestra ni sale en el Word.
+function auEjesDelInforme() {
+  return Object.keys(AU_EJES).filter(e => auPuntos.some(p => p.eje === e) || auTieneTexto(auEjes[e]?.analisis_html));
+}
+
 function auClaseDot(estado) {
   return { Recibido: "recibido", Parcial: "parcial", "No aportado": "noaportado", "No aplica": "noaplica" }[estado] || "";
 }
@@ -1211,7 +1217,7 @@ function auPasoCompleto(n) {
   if (n === 1) return !!(a.numero_ex && a.obra_social_id && a.fecha_visita_1);
   if (n === 2) return !!a.requerimiento_entregado;
   if (n === 3) return !!a.documentacion_completa;
-  if (n === 4) return Object.keys(AU_EJES).every(e => auEjes[e]?.hallazgo);
+  if (n === 4) return auEjesDelInforme().every(e => auEjes[e]?.hallazgo);
   if (n === 5) return !!a.observaciones_listas;
   if (n === 6) return ["Informe emitido", "Cerrada"].includes(a.estado);
   return false;
@@ -1532,14 +1538,15 @@ async function auPlantillaEje(eje) {
 
 function auRenderEjesTabs() {
   const tabs = document.getElementById("au-ejes-tabs");
-  tabs.innerHTML = Object.entries(AU_EJES).map(([k, v]) => {
+  tabs.innerHTML = auEjesDelInforme().map(k => [k, AU_EJES[k]]).map(([k, v]) => {
     const h = auEjes[k]?.hallazgo;
     return `<button type="button" class="au-eje-tab ${k === auEjeActivo ? "activo" : ""} ${h ? "completo" : ""}" data-au-eje="${k}">
       <span class="au-eje-tab-letra">${h ? "✓" : k}</span><span>${escaparHtml(v)}</span></button>`;
   }).join("");
   tabs.querySelectorAll("[data-au-eje]").forEach(b => b.addEventListener("click", () => auMostrarEje(b.dataset.auEje)));
-  const hechos = Object.keys(AU_EJES).filter(k => auEjes[k]?.hallazgo).length;
-  document.getElementById("au-informe-resumen").textContent = `${hechos} de 6 ejes con hallazgo`;
+  const activos = auEjesDelInforme();
+  const hechos = activos.filter(k => auEjes[k]?.hallazgo).length;
+  document.getElementById("au-informe-resumen").textContent = `${hechos} de ${activos.length} ejes con hallazgo`;
 }
 
 // Panel "Lo que entregó la Obra Social" del paso 4: se puede plegar hacia la izquierda (se recuerda en este navegador)
@@ -1577,7 +1584,7 @@ function auRenderRefEje(eje) {
 }
 
 async function auAbrirInforme() {
-  const primero = Object.keys(AU_EJES).find(k => !auEjes[k]?.hallazgo) || "A";
+  const primero = auEjesDelInforme().find(k => !auEjes[k]?.hallazgo) || auEjesDelInforme()[0] || "A";
   auEjeActivo = primero;
   auRenderEjesTabs();
   auRenderRefEje(primero);
@@ -1603,7 +1610,7 @@ async function auCargarEjeEnEditor(eje) {
   document.getElementById("au-eje-guardado").textContent = guardado?.updated_at ? `Guardado ${new Date(guardado.updated_at).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" })}` : "Texto precargado, sin guardar";
   const siguiente = auSiguienteEje(eje);
   document.getElementById("au-eje-siguiente").textContent = siguiente ? `Guardar y continuar con ${AU_EJES[siguiente]} →` : "Guardar y pasar a Observaciones →";
-  const orden = Object.keys(AU_EJES);
+  const orden = auEjesDelInforme();
   const nums = auPuntos.filter(p => p.eje === eje).map(p => p.numero);
   auRenderAvisoEje(eje);
   document.getElementById("au-eje-actual").innerHTML = `<span class="au-eje-actual-pos">Sección ${orden.indexOf(eje) + 1} de ${orden.length}</span> <strong>${escaparHtml(AU_EJES[eje])}</strong>${nums.length ? ` <span class="au-eje-actual-puntos">· Puntos ${auListaNumeros(nums)} del Requerimiento</span>` : ""}`;
@@ -1653,7 +1660,7 @@ function auRenderAvisoEje(eje) {
 }
 
 function auSiguienteEje(eje) {
-  const claves = Object.keys(AU_EJES);
+  const claves = auEjesDelInforme();
   return claves[claves.indexOf(eje) + 1] || null;
 }
 
@@ -1718,7 +1725,7 @@ async function auGuardarEje(seguir) {
         auRenderPasos();
         auIrAPaso(5);
       } else {
-        const falta = Object.keys(AU_EJES).find(k => !auEjes[k]?.hallazgo);
+        const falta = auEjesDelInforme().find(k => !auEjes[k]?.hallazgo);
         mostrarToast(`Falta el hallazgo del eje ${falta}.`, "error");
         await auMostrarEje(falta);
       }
@@ -1863,7 +1870,6 @@ async function auArmarEje(eje) {
     if (auTieneTexto(p.respuesta_html)) partes.push(p.respuesta_html);
     else partes.push(await auRenderModelo(p.modelo_html));
   }
-  if (eje === "F") partes.push("<p><strong>Leyes especiales:</strong> La documentación presentada acredita circuitos específicos para ____.</p>");
   return partes.join("");
 }
 
@@ -2141,7 +2147,7 @@ async function auProponerObservaciones() {
 // Párrafo inicial de las Observaciones, según los hallazgos de los ejes
 function auProponerIntroObs(hayObs) {
   // "Informativo": eje descriptivo (p. ej. población), no se evalúa como cumple / no cumple
-  const hs = Object.keys(AU_EJES).map(e => auEjes[e]?.hallazgo).filter(h => h && h !== "Informativo");
+  const hs = auEjesDelInforme().map(e => auEjes[e]?.hallazgo).filter(h => h && h !== "Informativo");
   const cumple = hs.filter(h => h === "Cumple").length;
   if (!hayObs) return "Del análisis realizado surge que el Agente de Salud presenta un adecuado cumplimiento de sus obligaciones prestacionales en los aspectos evaluados.";
   if (hs.length && cumple >= hs.length / 2) return "Del análisis realizado surge que el Agente de Salud presenta, en términos generales, un adecuado cumplimiento de sus obligaciones prestacionales.\n\nNo obstante, se identificaron los siguientes aspectos susceptibles de mejora:";
@@ -2370,8 +2376,8 @@ function auNombreTemaPunto(p) {
 
 function auProponerConclusion() {
   const os = auActual.obras_sociales?.denominacion || "la Obra Social";
-  const cumple = Object.keys(AU_EJES).filter(e => auEjes[e]?.hallazgo === "Cumple");
-  const noCumple = Object.keys(AU_EJES).filter(e => ["No cumple", "Cumple parcialmente", "No aportado", "Información inconsistente"].includes(auEjes[e]?.hallazgo));
+  const cumple = auEjesDelInforme().filter(e => auEjes[e]?.hallazgo === "Cumple");
+  const noCumple = auEjesDelInforme().filter(e => ["No cumple", "Cumple parcialmente", "No aportado", "Información inconsistente"].includes(auEjes[e]?.hallazgo));
   // PMA y Cartilla se verifican en los sistemas de la Gerencia: van con lo observado, no con lo no aportado
   const noAportTemas = [...new Set(auPuntos.filter(p => p.estado === "No aportado" || p.estado === "No aplica").map(auNombreTemaPunto))];
   const fortTemas = [...new Set(auPuntos.filter(p => p.fortaleza).map(auNombreTemaPunto))];
@@ -2425,7 +2431,7 @@ function auContarBlancos(html) {
 function auRenderEstadoInforme() {
   const detalle = [];
   const puntosConBlancos = auPuntos.filter(p => auContarBlancos(p.respuesta_html)).map(p => p.numero);
-  Object.keys(AU_EJES).forEach(e => { const n = auContarBlancos(auEjes[e]?.analisis_html); if (n) detalle.push(`eje ${e}: ${n}`); });
+  auEjesDelInforme().forEach(e => { const n = auContarBlancos(auEjes[e]?.analisis_html); if (n) detalle.push(`eje ${e}: ${n}`); });
   const nObs = auObs.reduce((t, o) => t + auContarBlancos(o.texto) + auContarBlancos(o.sugerencia), 0);
   if (nObs) detalle.push(`observaciones: ${nObs}`);
   const nConc = auEditorConclusion ? auContarBlancos(auEditorConclusion.getContent()) : 0;
@@ -2445,7 +2451,7 @@ function auRenderEstadoInforme() {
   est.textContent = emitido ? "✓ Subido a GDE" : "";
   est.hidden = !emitido;
   document.getElementById("au-marcar-emitido").hidden = emitido;
-  document.getElementById("au-conc-resumen").textContent = `${auObs.length} observacion${auObs.length === 1 ? "" : "es"} · ${Object.keys(AU_EJES).filter(e => auEjes[e]?.hallazgo).length} ejes analizados`;
+  document.getElementById("au-conc-resumen").textContent = `${auObs.length} observacion${auObs.length === 1 ? "" : "es"} · ${auEjesDelInforme().filter(e => auEjes[e]?.hallazgo).length} ejes analizados`;
 }
 
 let auIntroTocada = false;
@@ -2766,7 +2772,7 @@ async function auDescargarWord() {
     }
 
     // 2 a 7. Ejes
-    for (const eje of Object.keys(AU_EJES)) {
+    for (const eje of auEjesDelInforme()) {
       n++;
       hijos.push(titulo(`${n}. ${AU_EJES_INFORME[eje]}`));
       const html = await auPrepararImagenes(auEjes[eje]?.analisis_html || await auArmarEje(eje));
