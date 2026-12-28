@@ -1,0 +1,28 @@
+# Supabase (plan gratuito) pausa la base si tiene poca actividad durante 7 días.
+# Esta tarea hace unas lecturas cada 6 horas para que registre uso aunque nadie entre.
+# Solo lee tablas de referencia (feriados y localidades) con la clave pública del sitio.
+# Si la base no responde, la tarea falla y queda en rojo en la pestaña Actions.
+name: Mantener activa la base
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  consultar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Consultar la base
+        env:
+          URL: https://kvevhmqxfjorwgydgaqd.supabase.co/rest/v1
+          CLAVE: sb_publishable_PmqcH16HogW-iFZMqmX3cQ_PbKyQxKc
+        run: |
+          for consulta in "feriados?select=fecha&limit=5" "localidades_ar?select=*&limit=5" "feriados?select=fecha&order=fecha.desc&limit=1"; do
+            curl --fail --silent --show-error --output /dev/null --max-time 30 \
+              --retry 4 --retry-delay 20 --retry-all-errors \
+              --write-out "%{http_code}\n" -H "apikey: $CLAVE" "$URL/$consulta"
+          done
