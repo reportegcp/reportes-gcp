@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="Reportes GCP">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <script>try{if(localStorage.getItem("gcp-tema")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=159">
-  <link rel="stylesheet" href="dark.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=160">
+  <link rel="stylesheet" href="dark.css?v=24">
 </head>
 <body>
   <section class="login-gate" id="login-gate">
@@ -36,6 +36,11 @@
             <button class="password-toggle" type="button" data-toggle-password="auth-password" aria-label="Mostrar contraseña">👁</button>
           </div>
         </label>
+        <div class="login-pausa" id="login-pausa" role="status" hidden>
+          <strong>El sistema no está disponible en este momento.</strong>
+          <p>La base de datos no responde; es probable que esté en pausa. Avisale al administrador. No hace falta cambiar la contraseña.</p>
+          <a id="login-pausa-admin" href="#" target="_blank" rel="noopener noreferrer">Soy administrador: reactivar</a>
+        </div>
         <div class="form-message" id="login-message" hidden></div>
         <div class="login-actions">
           <button type="button" class="text-button" id="btn-forgot-password">Olvidé mi contraseña</button>
@@ -179,7 +184,7 @@
       </nav>
 
       <div class="sidebar-footer">
-        <span>Versión 252</span>
+        <span>Versión 254</span>
         <small>GCP · 2026</small>
       </div>
     </aside>
@@ -3311,7 +3316,7 @@
   <div class="toast" id="toast" hidden></div>
   <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js"></script>
-  <script src="app.js?v=140"></script>
+  <script src="app.js?v=141"></script>
   <script src="juridico.js?v=8"></script>
   <script src="auditorias.js?v=41"></script>
   <script src="usuarios.js?v=8"></script>

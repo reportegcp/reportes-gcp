@@ -118,6 +118,7 @@ html[data-theme="dark"] .deadline-value.danger{color:#e1a1aa}
 html[data-theme="dark"] .login-card{background:#181f25}
 html[data-theme="dark"] .login-form label>span{color:#b4bfcd}
 html[data-theme="dark"] .login-form input{background:#181f25}
+html[data-theme="dark"] .login-pausa{background:#3c3019;color:#edbd6e}
 html[data-theme="dark"] .chip-removible{background:#192836;color:#96acc5}
 html[data-theme="dark"] .stat-pill-inline{background:#192836;color:#b2bdca}
 html[data-theme="dark"] .stat-pill-inline.ok{background:#1d3e30;color:#7ddebb}

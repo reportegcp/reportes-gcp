@@ -5741,6 +5741,61 @@ function mostrarToast(texto, tipo = "success") {
   mostrarToast.timer = setTimeout(() => { toast.hidden = true; }, 3500);
 }
 
+// ---------- Aviso de base en pausa (pantalla de ingreso) ----------
+// Con la base pausada nadie puede ingresar (los usuarios se validan ahí), así que el aviso
+// va en la pantalla de acceso y aparece solo cuando la base no responde. El enlace lleva al
+// panel de Supabase, que pide su propio usuario: acá no se guarda ninguna clave.
+const SUPABASE_PANEL_URL = `https://supabase.com/dashboard/project/${new URL(SUPABASE_URL).hostname.split(".")[0]}`;
+const BASE_REVISION_MS = 20000;
+let baseRevisionTimer = null;
+
+async function baseResponde(fetchImpl = fetch) {
+  try {
+    const response = await fetchConTimeout(`${SUPABASE_URL}/auth/v1/health`, {
+      method: "GET", headers: { apikey: SUPABASE_PUBLISHABLE_KEY }, cache: "no-store"
+    }, 10000, fetchImpl);
+    return response.status < 500;
+  } catch (_) {
+    return false;
+  }
+}
+
+// Distingue "la base no responde" de "esta computadora no tiene internet".
+// Se usa HEAD porque el service worker solo intercepta GET (y devolvería la copia guardada).
+async function hayConexionConElSitio(fetchImpl = fetch) {
+  try {
+    return (await fetchConTimeout(location.pathname, { method: "HEAD", cache: "no-store" }, 8000, fetchImpl)).ok;
+  } catch (_) {
+    return false;
+  }
+}
+
+async function verificarBaseEnPausa() {
+  clearTimeout(baseRevisionTimer);
+  const aviso = document.getElementById("login-pausa");
+  if (!aviso) return false;
+  let responde = await baseResponde();
+  if (!responde && aviso.hidden) {
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    responde = await baseResponde();
+  }
+  if (responde) {
+    if (!aviso.hidden) {
+      aviso.hidden = true;
+      setFormMessage("login-message", "El sistema ya está disponible. Podés ingresar.", "success");
+    }
+    return false;
+  }
+  if (aviso.hidden && !(await hayConexionConElSitio())) return false;
+  const enlace = document.getElementById("login-pausa-admin");
+  if (enlace) enlace.href = SUPABASE_PANEL_URL;
+  aviso.hidden = false;
+  setFormMessage("login-message");
+  clearTimeout(baseRevisionTimer);
+  baseRevisionTimer = setTimeout(verificarBaseEnPausa, BASE_REVISION_MS);
+  return true;
+}
+
 async function handleLoginSubmit(event) {
   event.preventDefault();
   const email = document.getElementById("auth-user")?.value.trim() || "";
@@ -5767,6 +5822,7 @@ async function handleLoginSubmit(event) {
     if (accion) accion();
   } catch (error) {
     setFormMessage("login-message", error.message || "No se pudo iniciar sesión.");
+    if (error.message !== "Usuario o contraseña incorrectos.") await verificarBaseEnPausa();
   } finally {
     if (submit) submit.disabled = false;
   }
@@ -15401,6 +15457,7 @@ async function initBrowser() {
   });
 
   await restaurarSesion();
+  if (!authSession?.access_token) verificarBaseEnPausa();
   if (authSession?.access_token) {
     const sinHash = !location.hash || location.hash === "#tablero";
     const vistaInicial = recoveryDetected ? "obras-sociales" : (sinHash && vistaPermitidaParaSesion("tablero") ? "tablero" : getInitialView(location.hash));
